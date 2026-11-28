@@ -1,0 +1,14 @@
+HTTP/2 200 
+age: 0
+cache-control: private, no-cache, no-store, max-age=0, must-revalidate
+content-type: text/html; charset=utf-8
+date: Tue, 14 Jul 2026 17:12:03 GMT
+link: </_next/static/chunks/9df59818bb53ec3b.css?dpl=dpl_Dm2Qgx8kXN3KHiKj1ded5h9e7N2H>; rel=preload; as="style"
+server: Vercel
+strict-transport-security: max-age=63072000
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-matched-path: /[slug]
+x-powered-by: Next.js
+x-vercel-cache: MISS
+x-vercel-id: sin1::iad1::4wf6x-1784049123792-2e2203f29554
+

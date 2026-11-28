@@ -1,0 +1,46 @@
+{
+  "canvas": {
+    "surfaceId": "preload-surface-2",
+    "engine": "three.js r184",
+    "width": 1440,
+    "height": 900,
+    "hostClass": "top-0 left-0 -z-1 fixed w-full h-dvh lg:h-screen",
+    "connected": true
+  },
+  "webglContexts": [
+    {
+      "surfaceId": "preload-surface-1",
+      "type": "webgl2",
+      "attributes": {
+        "alpha": true,
+        "depth": false,
+        "stencil": false,
+        "antialias": false,
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "powerPreference": "high-performance",
+        "failIfMajorPerformanceCaveat": false
+      },
+      "success": true,
+      "stack": "Error: canvas-context-created\n    at HTMLCanvasElement.getContext (<anonymous>:16:16)\n    at eH (https://haoqi.design/_next/static/chunks/1098c2541054fc77.js?dpl=dpl_Dm2Qgx8kXN3KHiKj1ded5h9e7N2H:382:23912)\n    at new t$ (https://haoqi.design/_next/static/chunks/1098c2541054fc77.js?dpl=dpl_Dm2Qgx8kXN3KHiKj1ded5h9e7N2H:382:24193)\n    at Object.configure (https://haoqi.design/_next/static/chunks/1098c2541054fc77.js?dpl=dpl_Dm2Qgx8kXN3KHiKj1ded5h9e7N2H:393:13080)\n    at https://haoqi.design/_next/static/chunks/1098c2541054fc77.js?dpl=dpl_Dm2Qgx8kXN3KHiKj1ded5h9e7N2H:393:46401\n    at https://haoqi.design/_next/static/chunks/1098c2541054fc77.js?dpl=dpl_Dm2Qgx8kXN3KHiKj1ded5h9e7N2H:393:47035\n    at ih (https://haoqi.design/_next/static/chunks/8c2d1abc8462562b.js?dpl=dpl_Dm2Qgx8kXN3KHiKj1ded5h9e7N2H:1:95524)\n    at i2 (https://haoqi.design/_next/static/chunks/8c2d1abc8462562b.js?dpl=dpl_Dm2Qgx8kXN3KHiKj1ded5h9e7N2H:1:105591)\n    at ui (https://haoqi.design/_next/static/chunks/8c2d1abc8462562b.js?dpl=dpl_Dm2Qgx8kXN3KHiKj1ded5h9e7N2H:1:118482)\n    at i2 (https://haoqi.design/_next/static/chunks/8c2d1abc8462562b.js?dpl=dpl_Dm2Qgx8kXN3KHiKj1ded5h9e7N2H:1:107811)"
+    },
+    {
+      "surfaceId": "preload-surface-2",
+      "type": "webgl2",
+      "attributes": {
+        "alpha": true,
+        "depth": true,
+        "stencil": false,
+        "antialias": true,
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "powerPreference": "high-performance",
+        "failIfMajorPerformanceCaveat": false
+      },
+      "success": true,
+      "stack": "Error: canvas-context-created\n    at HTMLCanvasElement.getContext (<anonymous>:16:16)\n    at eH (https://haoqi.design/_next/static/chunks/1098c2541054fc77.js?dpl=dpl_Dm2Qgx8kXN3KHiKj1ded5h9e7N2H:382:23912)\n    at new t$ (https://haoqi.design/_next/static/chunks/1098c2541054fc77.js?dpl=dpl_Dm2Qgx8kXN3KHiKj1ded5h9e7N2H:382:24193)\n    at Object.configure (https://haoqi.design/_next/static/chunks/1098c2541054fc77.js?dpl=dpl_Dm2Qgx8kXN3KHiKj1ded5h9e7N2H:393:13080)\n    at https://haoqi.design/_next/static/chunks/1098c2541054fc77.js?dpl=dpl_Dm2Qgx8kXN3KHiKj1ded5h9e7N2H:393:46401\n    at https://haoqi.design/_next/static/chunks/1098c2541054fc77.js?dpl=dpl_Dm2Qgx8kXN3KHiKj1ded5h9e7N2H:393:47035\n    at ih (https://haoqi.design/_next/static/chunks/8c2d1abc8462562b.js?dpl=dpl_Dm2Qgx8kXN3KHiKj1ded5h9e7N2H:1:95524)\n    at i2 (https://haoqi.design/_next/static/chunks/8c2d1abc8462562b.js?dpl=dpl_Dm2Qgx8kXN3KHiKj1ded5h9e7N2H:1:105591)\n    at ui (https://haoqi.design/_next/static/chunks/8c2d1abc8462562b.js?dpl=dpl_Dm2Qgx8kXN3KHiKj1ded5h9e7N2H:1:118482)\n    at i2 (https://haoqi.design/_next/static/chunks/8c2d1abc8462562b.js?dpl=dpl_Dm2Qgx8kXN3KHiKj1ded5h9e7N2H:1:107811)"
+    }
+  ],
+  "workers": [],
+  "offscreenTransfers": []
+}

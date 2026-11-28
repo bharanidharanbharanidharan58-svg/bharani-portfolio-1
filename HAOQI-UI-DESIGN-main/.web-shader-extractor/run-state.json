@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 3,
+  "state": "PACKAGE",
+  "gateStatus": {
+    "targetAttributed": true,
+    "targetLocked": true,
+    "replayReady": true,
+    "baselineVerified": true,
+    "projectVerified": true
+  },
+  "strategy": {
+    "primaryTraceRoute": "target-bound Three.js r184 application bundle/source trace",
+    "replayRoute": "PIPELINE_REPLAY",
+    "toolProfile": "Playwright visual/runtime evidence plus static public-response source trace"
+  },
+  "attempts": [
+    { "strategy": "in-app browser navigation", "attempt": 1, "result": "initial navigation exceeded 30 seconds" },
+    { "strategy": "in-app browser navigation with extended timeout", "attempt": 2, "result": "loaded https://haoqi.design/ with title HAOQI©2026" },
+    { "strategy": "target-bound source trace", "attempt": 1, "result": "recovered scene graph, shader pass order, uniforms, scroll/pointer/resize wiring and asset paths" },
+    { "strategy": "pipeline replay and visual repair", "attempt": 1, "result": "desktop/mobile, light/dark, hyperspace, contact and article route gates passed" },
+    { "strategy": "surface-1 source trace, ablation and timed replay", "attempt": 1, "result": "entry and route dot-grid shader, exact easing, renderer flags and cover/hold/reveal sequence recovered and verified" },
+    { "strategy": "final surface-2 composite trace", "attempt": 1, "result": "half-resolution refraction FBO, GPU sticker atlas/click lifecycle and six-ray lens-flare pass recovered and fixed-frame verified" },
+    { "strategy": "fixed-input scroll and pointer audit", "attempt": 1, "result": "Lenis, model/camera scroll binding, fluid/trail/flare, work curl/polarity/hover and sticker burst verified under locked inputs" },
+    { "strategy": "responsive overlay and menu audit", "attempt": 1, "result": "exact viewport SVG paths, variable font axes, header hover geometry and reusable mobile radial transition restored" }
+  ],
+  "targetSet": ["surface-2", "surface-1"],
+  "unknowns": {
+    "blocking": [],
+    "important": [],
+    "deferred": [],
+    "external": ["authorized live weather provider credential/proxy"]
+  },
+  "evidenceIndex": [
+    ".web-shader-extractor/scout-card.json",
+    ".web-shader-extractor/replay-manifest.json",
+    ".web-shader-extractor/qa-report.md",
+    ".web-shader-extractor/known-gaps.md",
+    ".web-shader-extractor/extraction-report.md",
+    "reconstruction/evidence/runtime/target-binding.json",
+    "reconstruction/evidence/source/slices/7758f29a8aeb1c60.pretty.js",
+    "reconstruction/evidence/screenshots/local/glass-lens-flare-v1-1440x900.png",
+    "reconstruction/evidence/screenshots/local/final-webgl-mobile-light-390x844.png",
+    "reconstruction/evidence/screenshots/local/glass-lens-flare-dark-v1-1440x900.png",
+    "reconstruction/evidence/screenshots/local/final-click-sticker-burst-1440x900.png",
+    "reconstruction/analysis/09-scroll-pointer-dynamics.md",
+    "reconstruction/evidence/screenshots/local/dynamics-v3-work-pointer-trail-slow.png",
+    "reconstruction/evidence/screenshots/local/dynamics-v5-signature-700.png",
+    "reconstruction/evidence/screenshots/local/dynamics-v10-theme-hover-800.png",
+    "reconstruction/evidence/screenshots/local/mobile-v13-menu-500.png",
+    "reconstruction/analysis/07-intro-and-route-transition.md",
+    "reconstruction/evidence/screenshots/route-surface1-ablation-hidden.png",
+    "reconstruction/evidence/screenshots/local/route-local-1300.png"
+  ],
+  "allowedGateArtifactStatuses": ["missing", "incomplete", "passed", "blocked"],
+  "artifacts": {
+    "scoutCard": "scout-card.json",
+    "manifest": "replay-manifest.json",
+    "qaReport": "qa-report.md",
+    "knownGaps": "known-gaps.md",
+    "extractionReport": "extraction-report.md"
+  },
+  "gateArtifacts": {
+    "targetAttribution": { "artifact": "scout-card.json", "status": "passed" },
+    "targetLock": { "artifact": "scout-card.json", "status": "passed" },
+    "replayReady": { "artifact": "replay-manifest.json", "status": "passed" },
+    "baselineVerify": { "artifact": "qa-report.md", "status": "passed" },
+    "projectVerify": { "artifact": "qa-report.md", "status": "passed" }
+  },
+  "budgets": {
+    "sameStrategyMax": 2,
+    "captureStrategyCategoriesMax": 3,
+    "repairRoundsMax": 9,
+    "plateauRoundsMax": 2
+  },
+  "plateau": {
+    "roundsWithoutProgress": 0,
+    "lastProgress": "Fixed-input scroll/pointer, responsive SVG, variable font and mobile menu transition gates were source-traced, repaired and matched at desktop/mobile frames."
+  },
+  "nextAction": {
+    "state": "PACKAGE",
+    "unknown": "none blocking",
+    "action": "deliver the verified editable project with external/process notes",
+    "expectedEvidence": "successful production build plus extraction report and QA artifacts"
+  },
+  "replayTier": "PIPELINE_REPLAY",
+  "qa": {
+    "sourceToBaseline": [
+      "top desktop/mobile passed with source-matched caustics, flare, scroll/pointer response and nondeterministic GPU sticker lifecycle",
+      "hyperspace and contact passed",
+      "dark theme passed",
+      "six article routes and the production 404 shell passed",
+      "surface-1 entry and route-transition timing passed"
+    ],
+    "baselineToEditable": [
+      "typecheck passed",
+      "production build passed",
+      "npm audit found 0 vulnerabilities",
+      "browser console found 0 errors",
+      "theme and keyboard interaction passed",
+      "route cover/hold/reveal and production page titles passed"
+    ]
+  }
+}

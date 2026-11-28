@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 3,
+  "source": {
+    "url": "https://haoqi.design/",
+    "canonicalUrl": "https://haoqi.design/",
+    "route": "/",
+    "viewport": { "width": 1440, "height": 900, "dpr": 1 },
+    "browser": "Codex in-app browser",
+    "backend": "webgl2",
+    "capturedAt": "2026-07-15T00:00:00+08:00"
+  },
+  "candidates": [
+    {
+      "id": "surface-1",
+      "selector": "body > div.z-30.fixed.inset-0 canvas",
+      "frame": "main",
+      "context": "webgl2",
+      "owner": "main-thread",
+      "visualCoverage": "full viewport during intro/route transition window",
+      "temporalActivity": "short-lived; removed around 3 seconds after initial load",
+      "ablationImpact": "major during transitions: hiding only this canvas removes the dot mask and exposes the unchanged route underneath",
+      "evidence": ["reconstruction/evidence/runtime/target-binding.json", "reconstruction/evidence/source/target/59b607db4f3eb179.js", "reconstruction/evidence/screenshots/route-surface1-restored.png", "reconstruction/evidence/screenshots/route-surface1-ablation-hidden.png"]
+    },
+    {
+      "id": "surface-2",
+      "selector": "div.fixed.-z-1 canvas",
+      "frame": "main",
+      "context": "webgl2",
+      "owner": "main-thread",
+      "visualCoverage": "full viewport persistent background",
+      "temporalActivity": "continuous",
+      "ablationImpact": "major: removing the surface removes every colored/3D background element while DOM remains",
+      "evidence": ["reconstruction/evidence/runtime/home-1440x900.json", "reconstruction/evidence/runtime/target-binding.json", "reconstruction/evidence/screenshots/home-background-ablation-hidden.png", "reconstruction/evidence/screenshots/home-background-restored.png"]
+    }
+  ],
+  "lockStatus": "locked",
+  "allowedLockStatus": ["unlocked", "provisional", "attributed", "locked"],
+  "allowedTruth": ["SOURCE", "PARTIAL", "GUESS"],
+  "targetSet": ["surface-2", "surface-1"],
+  "alternatives": [
+    { "id": "alt-1", "statement": "the persistent background is produced by the short-lived foreground surface", "status": "excluded", "reason": "surface-1 is removed while the attributed background continues on surface-2" },
+    { "id": "alt-2", "statement": "the persistent background is DOM/CSS or Canvas2D", "status": "excluded", "reason": "surface-2 ablation removes it and target-bound context evidence is WebGL2" },
+    { "id": "alt-3", "statement": "the persistent background is worker-owned or OffscreenCanvas-based", "status": "excluded", "reason": "preload probe records a main-thread WebGL2 context with no workers or OffscreenCanvas transfers" }
+  ],
+  "effectBoundary": "page-coupled",
+  "hypotheses": [
+    {
+      "id": "hyp-1",
+      "statement": "surface-1 owns the short-lived fullscreen loading/route transition",
+      "status": "supported",
+      "evidenceFor": ["ev-html-1", "ev-preload-1", "ev-timeline-1", "ev-ablation-2", "ev-transition-source"],
+      "evidenceAgainst": [],
+      "truth": "SOURCE"
+    },
+    {
+      "id": "hyp-2",
+      "statement": "surface-2 owns the persistent page background visual",
+      "status": "supported",
+      "evidenceFor": ["ev-html-1", "ev-ablation-1", "ev-preload-1", "ev-source-1"],
+      "evidenceAgainst": [],
+      "truth": "PARTIAL"
+    },
+    {
+      "id": "hyp-3",
+      "statement": "the target visual requires both canvases plus DOM scroll/composite layers",
+      "status": "contradicted",
+      "evidenceFor": ["ev-html-1"],
+      "evidenceAgainst": ["ev-ablation-1", "ev-timeline-1"],
+      "truth": "GUESS"
+    }
+  ],
+  "allowedHypothesisStatus": ["untested", "supported", "contradicted"],
+  "interactions": [],
+  "scopeRisk": "high",
+  "blockingUnknowns": [],
+  "nextProbe": {
+    "type": "none",
+    "target": "none",
+    "resolves": [],
+    "distinguishes": [],
+    "expectedOutcomes": []
+  },
+  "evidence": [
+    {
+      "id": "ev-html-1",
+      "fact": "root server HTML contains two main-frame full-viewport canvas elements at foreground z-30 and background -z-1 positions",
+      "value": true,
+      "truth": "SOURCE",
+      "targetIds": ["surface-1", "surface-2"],
+      "source": { "type": "dom", "location": "reconstruction/evidence/source/home.html", "hash": "sha256:a92b3853fabc228b86ccd3b623b3b54246a4d0dadb43b540dc450e3b2acf8af8" },
+      "authority": "direct",
+      "verifiedBy": ["public-response"]
+    },
+    {
+      "id": "ev-ablation-1",
+      "fact": "hiding surface-2 removes all colored, 3D, sticker and fluid-background pixels while leaving the semantic DOM/grid intact",
+      "value": true,
+      "truth": "SOURCE",
+      "targetIds": ["surface-2"],
+      "source": { "type": "screenshot", "location": "reconstruction/evidence/screenshots/home-background-ablation-hidden.png", "hash": "sha256:c0de7c45834266c20e8b26b5d7f766f447322b13e2568feec7d99a11388c7dc4" },
+      "authority": "direct",
+      "verifiedBy": ["surface-ablation", "restored-control-frame"]
+    },
+    {
+      "id": "ev-preload-1",
+      "fact": "surface-2 is a main-thread WebGL2 canvas; no Worker or OffscreenCanvas transfer owns it",
+      "value": { "backend": "webgl2", "owner": "main-thread" },
+      "truth": "SOURCE",
+      "targetIds": ["surface-2"],
+      "source": { "type": "runtime", "location": "reconstruction/evidence/runtime/target-binding.json", "hash": "sha256:e94f334917eb581da4e81bcb816bdb3d493a8e919ab13bec51bf86864bb69c93" },
+      "authority": "direct",
+      "verifiedBy": ["preload-getContext", "worker-constructor-hook", "offscreen-transfer-hook"]
+    },
+    {
+      "id": "ev-source-1",
+      "fact": "surface-2 is created by Three.js WebGLRenderer revision 184",
+      "value": "three.js r184",
+      "truth": "SOURCE",
+      "targetIds": ["surface-2"],
+      "source": { "type": "runtime", "location": "reconstruction/evidence/runtime/target-binding.json", "hash": "sha256:e94f334917eb581da4e81bcb816bdb3d493a8e919ab13bec51bf86864bb69c93" },
+      "authority": "corroborated",
+      "verifiedBy": ["canvas-data-engine", "context-creation-stack", "target-bound-WebGLRenderer-bundle-slice"]
+    },
+    {
+      "id": "ev-ablation-2",
+      "fact": "hiding surface-1 during a route transition removes the masked-dot composite while preserving the work grid, fixed chrome and persistent background",
+      "value": true,
+      "truth": "SOURCE",
+      "targetIds": ["surface-1"],
+      "source": { "type": "screenshot", "location": "reconstruction/evidence/screenshots/route-surface1-ablation-hidden.png", "hash": "sha256:354a45dd196ac2551606796cf4a476b8cfff82f6c42c353149aee2dacfae98e4" },
+      "authority": "direct",
+      "verifiedBy": ["surface-ablation", "restored-control-frame"]
+    },
+    {
+      "id": "ev-transition-source",
+      "fact": "surface-1 uses an aspect-correct radial mask, 16px masked-dot post-effect and the 0.8 second cubic-bezier transition for entry and route navigation",
+      "value": true,
+      "truth": "SOURCE",
+      "targetIds": ["surface-1"],
+      "source": { "type": "bundle", "location": "reconstruction/evidence/source/target/59b607db4f3eb179.js", "hash": "sha256:fff586d3e1b30e114087bd99764f9d070b0626e650587ed0000942fe6cb70e28" },
+      "authority": "corroborated",
+      "verifiedBy": ["target-bound-source-trace", "fixed-timeline-frames", "surface-ablation"]
+    },
+    {
+      "id": "ev-timeline-1",
+      "fact": "surface-1 is present only during the intro while surface-2 becomes visible and persists after surface-1 is removed",
+      "value": true,
+      "truth": "SOURCE",
+      "targetIds": ["surface-1", "surface-2"],
+      "source": { "type": "screenshot", "location": "reconstruction/evidence/screenshots/home-intro-000ms.png", "hash": "sha256:74622cf5ca5fa89e4ff7d5e4dbe933673b12c9ee050cc399f07999faa3f27b40" },
+      "authority": "direct",
+      "verifiedBy": ["multi-frame-timeline"]
+    }
+  ],
+  "gateDecision": {
+    "targetAttributed": true,
+    "targetLocked": true,
+    "requiredEvidence": {
+      "visualAttribution": [{ "status": "passed", "evidenceId": "ev-ablation-1", "path": "reconstruction/evidence/screenshots/home-background-ablation-hidden.png", "truth": "SOURCE", "notes": "Only DOM remains when surface-2 is hidden; restored control resumes the dynamic background." }],
+      "targetSet": [{ "status": "passed", "evidenceId": "ev-ablation-1", "path": "reconstruction/evidence/runtime/target-binding.json", "truth": "SOURCE", "notes": "Persistent background target is surface-2; transition surface-1 is independently locked by ev-ablation-2 and ev-transition-source." }],
+      "contextAndOwner": [{ "status": "passed", "evidenceId": "ev-preload-1", "path": "reconstruction/evidence/runtime/target-binding.json", "truth": "SOURCE", "notes": "Main-thread WebGL2; no worker/offscreen transfer." }],
+      "targetBoundSourceOrFramework": [{ "status": "passed", "evidenceId": "ev-source-1", "path": "reconstruction/evidence/source/target/1098c2541054fc77.js", "truth": "SOURCE", "notes": "Canvas has data-engine three.js r184 and its creation stack resolves to the WebGLRenderer constructor slice." }, { "status": "passed", "evidenceId": "ev-transition-source", "path": "reconstruction/evidence/source/target/59b607db4f3eb179.js", "truth": "SOURCE", "notes": "Foreground transition shader, effect and lifecycle resolve to target modules 34841 and 29090." }],
+      "effectBoundary": [{ "status": "passed", "evidenceId": "ev-ablation-1", "path": "reconstruction/evidence/runtime/home-1440x900.json", "truth": "SOURCE", "notes": "Fixed full-viewport canvas composes behind a separately scrolling DOM route." }],
+      "primaryTraceRoute": [{ "status": "passed", "evidenceId": "ev-source-1", "path": "reconstruction/evidence/runtime/target-binding.json", "truth": "SOURCE", "notes": "Target-bound Three.js application bundle/source trace." }],
+      "alternativesExcluded": [{ "status": "passed", "evidenceId": "ev-preload-1", "path": "reconstruction/evidence/runtime/target-binding.json", "truth": "SOURCE", "notes": "Canvas2D, WebGPU, worker/offscreen and surface-1-as-background alternatives excluded." }]
+    },
+    "blockers": [],
+    "decidedAt": "2026-07-15T00:00:00+08:00"
+  },
+  "truthNotes": {
+    "source": ["Two canvas elements and their server-rendered DOM positions are directly present in public root HTML."],
+    "partial": ["Persistent surface-2 renderer premultiplied-alpha behavior was not directly logged."],
+    "guess": []
+  }
+}

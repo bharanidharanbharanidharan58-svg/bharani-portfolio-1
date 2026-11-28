@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 3,
+  "source": {
+    "url": "https://haoqi.design/",
+    "canonicalUrl": "https://haoqi.design/",
+    "route": "/",
+    "permissionBoundary": "public",
+    "allowedPermissionBoundaries": ["public", "user-authorized", "external-blocked"],
+    "viewport": { "width": 1440, "height": 900, "dpr": 1 }
+  },
+  "targetSurfaces": [
+    {
+      "id": "surface-2",
+      "sourceSelector": "div.fixed.-z-1 canvas",
+      "replaySelector": ".webgl-background canvas",
+      "frame": "main",
+      "role": "persistent full-viewport WebGL background behind the scrolling DOM",
+      "lockStatus": "locked",
+      "evidenceId": "ev-surface-lock"
+    },
+    {
+      "id": "surface-1",
+      "sourceSelector": "body > div.z-30.fixed.inset-0 canvas",
+      "replaySelector": ".screen-transition canvas",
+      "frame": "main",
+      "role": "short-lived full-viewport entry and route-transition mask",
+      "lockStatus": "source-traced",
+      "evidenceId": "ev-transition-source"
+    }
+  ],
+  "runtime": {
+    "backend": "WebGL2",
+    "framework": "Three.js r184 with React Three Fiber",
+    "platform": "browser main thread",
+    "owner": "main-thread WebGLRenderer"
+  },
+  "renderGraph": {
+    "passes": [
+      { "name": "vignette", "order": 1, "input": "generated clear/vignette", "output": "fluid ping-pong" },
+      { "name": "swirl", "order": 2, "input": "previous pass", "output": "fluid ping-pong" },
+      { "name": "sine", "order": 3, "input": "previous pass", "output": "fluid ping-pong" },
+      { "name": "shatter", "order": 4, "input": "previous pass", "output": "fluid ping-pong" },
+      { "name": "bokeh", "order": 5, "input": "previous pass plus 128x128 blue-noise texture", "output": "fluid ping-pong" },
+      { "name": "output", "order": 6, "input": "final fluid texture plus theme palette", "output": "layer-0 scene base" },
+      { "name": "gpu-stickers", "order": 7, "input": "power-of-two atlas plus instanced lifecycle", "output": "layer-0 scene and refraction source" },
+      { "name": "glass-models", "order": 8, "input": "hello/cursor/contact geometry plus half-resolution non-glass scene texture", "output": "canvas scene composite" },
+      { "name": "lens-flare", "order": 9, "input": "scene composite", "output": "six-ray half-resolution flare plus final screen composite" },
+      { "name": "hyperspace", "order": 10, "input": "scroll travel and cursor model", "output": "separate full-viewport R3F canvas inside the hyperspace DOM section" }
+    ],
+    "framebuffers": [
+      { "name": "fluid-read", "format": "HalfFloat", "sizeRule": "0.3 * CSS viewport" },
+      { "name": "fluid-write", "format": "HalfFloat", "sizeRule": "0.3 * CSS viewport" },
+      { "name": "refraction-target", "format": "HalfFloat", "sizeRule": "0.5 * drawing-buffer resolution" },
+      { "name": "lens-base", "format": "UnsignedByte", "sizeRule": "drawing-buffer resolution" },
+      { "name": "lens-flare", "format": "UnsignedByte", "sizeRule": "0.5 * drawing-buffer resolution" }
+    ],
+    "dependencies": [
+      "vignette -> swirl -> sine -> shatter -> bokeh -> output",
+      "output + gpu-stickers -> refraction-target -> glass-models -> lens-flare",
+      "scroll/pointer/theme -> uniforms and model transforms"
+    ],
+    "transitionPipeline": [
+      "aspect-correct radial hole -> alpha mask",
+      "sample mask at 16px cell centers -> masked dots",
+      "transparent WebGL composite over route DOM"
+    ]
+  },
+  "resources": [
+    { "id": "model-hello", "type": "GLTF", "source": "/model/hello.gltf", "local": "public/model/hello.gltf", "critical": true },
+    { "id": "model-cursor", "type": "GLB", "source": "/model/cursor.glb", "local": "public/model/cursor.glb", "critical": true },
+    { "id": "model-contact", "type": "GLTF", "source": "/model/cnt.gltf", "local": "public/model/cnt.gltf", "critical": true },
+    { "id": "stickers", "type": "PNG sequence", "source": "/sticker_img/s_01.png ... s_12.png", "local": "public/sticker_img/", "critical": false },
+    { "id": "blue-noise", "type": "generated DataTexture", "size": "128x128", "critical": true },
+    { "id": "font-sans", "type": "font", "local": "public/fonts/TikTokSans.ttf", "critical": true },
+    { "id": "font-mono", "type": "font", "local": "public/fonts/GeistMono[wght].ttf and public/fonts/DepartureMono-Regular.otf", "critical": true }
+  ],
+  "state": {
+    "gl": {
+      "depthTest": "disabled for fullscreen fluid passes; enabled for model scene",
+      "depthWrite": "disabled for fullscreen fluid passes",
+      "blending": "NoBlending for fullscreen shader passes",
+      "clear": "theme-dependent palette",
+      "antialias": true,
+      "powerPreference": "high-performance"
+    },
+    "webgpu": {},
+    "canvas2d": {}
+  },
+  "timeline": {
+    "timeOrigin": "Three.Clock elapsed time after Canvas mount",
+    "unit": "seconds",
+    "deltaRule": "requestAnimationFrame; pointer parallax is exponentially damped with delta",
+    "random": "production and replay use the recovered Math.random()-seeded GPU sticker lifecycle; single-frame particle coordinates are intentionally nondeterministic; shader blue-noise is locally generated",
+    "transition": "0.8s cubic-bezier(0.66,0,0.01,1) cover/reveal with a measured 350ms local route hold"
+  },
+  "inputs": {
+    "pointer": "desktop normalized pointer drives fluid center and camera parallax; mobile uses a fixed center",
+    "scroll": "home-scroller scrollTop divided by viewport height drives model transforms, hyperspace travel and journey-ring phase",
+    "resize": "updates camera vertical FOV from source horizontal FOV, fluid targets and screen-space refraction resolution",
+    "route": "persistent surface is bound to /; source-traced surface-1 covers entry and internal path transitions; article routes are DOM-led and share the fixed site chrome"
+  },
+  "output": {
+    "colorSpace": "sRGB output conversion in the recovered shader path",
+    "toneMapping": "custom fullscreen and glass ShaderMaterial instances are toneMapped=false",
+    "premultipliedAlpha": "surface-1 true from source; persistent surface-2 remains PARTIAL",
+    "domComposite": "fixed WebGL canvas at z=1 contains the fluid, GPU stickers, refractive models and flare composite behind the scrolling DOM; hyperspace switches to a black section-local canvas"
+  },
+  "pageBindings": [
+    { "surface": "surface-2", "route": "/", "binding": "fixed viewport background" },
+    { "surface": "surface-2", "section": "hero", "models": ["hello", "cursor"], "binding": "pointer plus scroll" },
+    { "surface": "surface-2", "section": "contact", "models": ["contact"], "binding": "section rectangle plus scroll entry" },
+    { "surface": "hyperspace-local", "section": "hyper-journey", "binding": "eight-viewport sticky scroll sequence" },
+    { "surface": "surface-1", "route": "entry and all internal path changes", "binding": "radial masked-dot cover, hold and reveal" }
+  ],
+  "routes": [
+    { "path": "/", "type": "WebGL plus DOM home" },
+    { "path": "/reunimos", "type": "recovered article" },
+    { "path": "/inspire_mono", "type": "recovered article" },
+    { "path": "/wasm_design_utils", "type": "recovered article" },
+    { "path": "/adrive", "type": "recovered article" },
+    { "path": "/shore_icon", "type": "recovered article" },
+    { "path": "/teambition", "type": "recovered article" },
+    { "path": "*", "type": "recovered production 404 shell and HTTP status" }
+  ],
+  "evidence": [
+    { "id": "ev-surface-lock", "path": ".web-shader-extractor/scout-card.json", "kind": "target attribution and ablation", "truth": "SOURCE" },
+    { "id": "ev-runtime", "path": "reconstruction/evidence/runtime/target-binding.json", "kind": "runtime/backend/owner trace", "truth": "SOURCE" },
+    { "id": "ev-source-graph", "path": "reconstruction/evidence/source/slices/7758f29a8aeb1c60.pretty.js", "kind": "shader, render graph, scene and frame wiring", "truth": "SOURCE" },
+    { "id": "ev-home-analysis", "path": "reconstruction/analysis/03-webgl-background.md", "kind": "audited reconstruction notes", "truth": "PARTIAL" },
+    { "id": "ev-local-replay", "path": "src/components/WebGLBackground.tsx", "kind": "editable pipeline replay", "truth": "PARTIAL" },
+    { "id": "ev-transition-source", "path": "reconstruction/evidence/source/target/59b607db4f3eb179.js", "kind": "transition shader, renderer flags, easing and route lifecycle", "truth": "SOURCE" },
+    { "id": "ev-transition-analysis", "path": "reconstruction/analysis/07-intro-and-route-transition.md", "kind": "audited transition notes and timed evidence index", "truth": "SOURCE" },
+    { "id": "ev-transition-replay", "path": "src/components/ScreenTransition.tsx", "kind": "editable surface-1 pipeline replay", "truth": "PARTIAL" },
+    { "id": "ev-visual", "path": ".web-shader-extractor/qa-report.md", "kind": "fixed-viewport source/replay comparisons", "truth": "PARTIAL" }
+  ],
+  "truth": {
+    "leafFacts": [
+      { "fact": "shader text, shader constants and light/dark palettes", "truth": "SOURCE", "evidenceId": "ev-source-graph" },
+      { "fact": "GLTF asset URLs and recovered binary resources", "truth": "SOURCE", "evidenceId": "ev-source-graph" },
+      { "fact": "horizontal FOV, model scales, tint colors and shatter values", "truth": "SOURCE", "evidenceId": "ev-source-graph" },
+      { "fact": "power-of-two GPU sticker atlas, instanced lifecycle and pointer-click burst", "truth": "SOURCE", "evidenceId": "ev-source-graph" },
+      { "fact": "six-ray lens-flare shader, thresholds, cadence and theme tail colors", "truth": "SOURCE", "evidenceId": "ev-source-graph" },
+      { "fact": "surface-1 radial mask, 16px dot sampling, palettes, renderer flags and easing constants", "truth": "SOURCE", "evidenceId": "ev-transition-source" }
+    ],
+    "wiringFacts": [
+      { "fact": "fluid pass order includes shatter as a prepass", "truth": "SOURCE", "evidenceId": "ev-source-graph" },
+      { "fact": "screen-space fluid target feeds glass refraction", "truth": "SOURCE", "evidenceId": "ev-source-graph" },
+      { "fact": "pointer, scroll, resize, section anchoring and hyperspace travel formulas", "truth": "SOURCE", "evidenceId": "ev-source-graph" },
+      { "fact": "entry progress and route cover-hold-reveal transition sequence", "truth": "SOURCE", "evidenceId": "ev-transition-source" },
+      { "fact": "editable component boundaries and React state ownership", "truth": "PARTIAL", "evidenceId": "ev-local-replay" },
+      { "fact": "renderer premultiplied-alpha state", "truth": "PARTIAL", "evidenceId": "ev-runtime" }
+    ],
+    "defaultLabel": "GUESS",
+    "allowedTruth": ["SOURCE", "PARTIAL", "GUESS"]
+  },
+  "unknowns": {
+    "blocking": [],
+    "important": [],
+    "deferred": [],
+    "external": [
+      "live weather provider credentials were deliberately not copied into the client reconstruction"
+    ]
+  },
+  "replay": {
+    "route": "PIPELINE_REPLAY",
+    "allowedRoutes": ["SOURCE_REPLAY", "PIPELINE_REPLAY", "BEHAVIOR_REBUILD"],
+    "fidelityTier": "target-bound source/pipeline replay with external weather fallback",
+    "fallbacks": []
+  },
+  "gateDecision": {
+    "replayReady": true,
+    "requiredEvidence": {
+      "targetSurfaces": [
+        { "status": "passed", "evidenceId": "ev-surface-lock", "path": ".web-shader-extractor/scout-card.json", "truth": "SOURCE", "notes": "surface-2 is locked through ablation and restored-control evidence" },
+        { "status": "passed", "evidenceId": "ev-transition-source", "path": "reconstruction/analysis/07-intro-and-route-transition.md", "truth": "SOURCE", "notes": "surface-1 is source-traced and verified against fixed entry/route frames" }
+      ],
+      "runtimeOwnerBackend": [
+        { "status": "passed", "evidenceId": "ev-runtime", "path": "reconstruction/evidence/runtime/target-binding.json", "truth": "SOURCE", "notes": "main-thread Three.js r184 WebGL2" }
+      ],
+      "renderGraphOrFallback": [
+        { "status": "passed", "evidenceId": "ev-source-graph", "path": "reconstruction/evidence/source/slices/7758f29a8aeb1c60.pretty.js", "truth": "SOURCE", "notes": "pass order, uniforms and dependencies traced from target-bound application source" }
+      ],
+      "criticalResources": [
+        { "status": "passed", "evidenceId": "ev-source-graph", "path": "public/model", "truth": "SOURCE", "notes": "all critical models, fonts, work images and article media are local" }
+      ],
+      "timelineAndInputs": [
+        { "status": "passed", "evidenceId": "ev-source-graph", "path": "reconstruction/analysis/03-webgl-background.md", "truth": "SOURCE", "notes": "time, pointer, scroll, resize and route coupling captured" }
+      ],
+      "outputComposite": [
+        { "status": "passed", "evidenceId": "ev-visual", "path": ".web-shader-extractor/qa-report.md", "truth": "PARTIAL", "notes": "screen-space refraction, GPU stickers, six-ray flare, transition canvas and DOM composite verified at desktop/mobile light/dark states" }
+      ],
+      "truthLabels": [
+        { "status": "passed", "evidenceId": "ev-home-analysis", "path": "reconstruction/analysis/03-webgl-background.md", "truth": "PARTIAL", "notes": "leaf facts and wiring facts are labeled separately" }
+      ],
+      "blockingUnknownsResolvedOrDowngraded": [
+        { "status": "passed", "evidenceId": "ev-visual", "path": ".web-shader-extractor/known-gaps.md", "truth": "PARTIAL", "notes": "no visual or blocking unknowns remain; only external weather and process notes remain" }
+      ]
+    },
+    "blockers": [],
+    "decidedAt": "2026-07-15T04:12:49+08:00"
+  }
+}

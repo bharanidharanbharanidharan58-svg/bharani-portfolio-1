@@ -1,0 +1,7 @@
+{
+  "applied": true,
+  "selector": "div.top-0.left-0.fixed canvas",
+  "hostClass": "top-0 left-0 -z-1 fixed w-full h-dvh lg:h-screen",
+  "previous": "",
+  "computedVisibility": "hidden"
+}

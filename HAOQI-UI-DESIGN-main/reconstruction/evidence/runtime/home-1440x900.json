@@ -1,0 +1,84 @@
+{
+  "url": "https://haoqi.design/",
+  "title": "HAOQI©2026",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+  },
+  "htmlClass": "light",
+  "bodyClass": "",
+  "bodyStyle": {
+    "background": "rgb(251, 250, 244)",
+    "color": "rgb(0, 0, 0)",
+    "fontFamily": "tiktok, sans-serif"
+  },
+  "canvases": [
+    {
+      "id": "surface-1",
+      "chain": [
+        "canvas",
+        "div",
+        "div",
+        "div.top-0.left-0.-z-1.fixed",
+        "div"
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "cssSize": {
+        "width": 1440,
+        "height": 900
+      },
+      "backingSize": {
+        "width": 1440,
+        "height": 900
+      },
+      "style": {
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "zIndex": "auto",
+        "pointerEvents": "auto",
+        "position": "static",
+        "transform": "none"
+      },
+      "context": "webgl2",
+      "contextAttributes": {
+        "alpha": true,
+        "antialias": true,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "high-performance",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": false,
+        "xrCompatible": false
+      }
+    }
+  ],
+  "scrollables": [
+    {
+      "tag": "div",
+      "id": "",
+      "className": "w-full h-full overflow-y-auto overscroll-contain no-scrollbar lenis",
+      "clientHeight": 900,
+      "scrollHeight": 12319,
+      "scrollTop": 0
+    }
+  ],
+  "counts": {
+    "canvas": 1,
+    "iframe": 0,
+    "video": 0,
+    "svg": 6
+  },
+  "headerClass": "z-50 fixed inset-0 flex flex-col justify-between font-mono-2 pointer-events-none transition-colors duration-300 ease-out motion-reduce:transition-none text-l1",
+  "headerVisibility": "visible",
+  "reducedMotion": false,
+  "colorScheme": "light"
+}

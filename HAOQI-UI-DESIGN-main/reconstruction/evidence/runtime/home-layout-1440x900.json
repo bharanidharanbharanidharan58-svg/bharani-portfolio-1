@@ -1,0 +1,638 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+  },
+  "root": {
+    "className": "light",
+    "background": "rgb(251, 250, 244)",
+    "color": "rgb(0, 0, 0)"
+  },
+  "scroller": {
+    "className": "w-full h-full overflow-y-auto overscroll-contain no-scrollbar lenis",
+    "clientHeight": 900,
+    "scrollHeight": 12319,
+    "scrollTop": 28
+  },
+  "header": {
+    "x": 0,
+    "y": 0,
+    "width": 1440,
+    "height": 900,
+    "fontFamily": "tronica-mono, monospace",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background": "rgba(0, 0, 0, 0)",
+    "display": "flex",
+    "position": "fixed"
+  },
+  "brand": {
+    "x": 56,
+    "y": 28,
+    "width": 151.96875,
+    "height": 40,
+    "fontFamily": "tiktok, sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": "700",
+    "color": "rgb(0, 0, 0)",
+    "background": "rgba(0, 0, 0, 0)",
+    "display": "block",
+    "position": "relative"
+  },
+  "selectedWork": {
+    "x": 0,
+    "y": 1559.3359375,
+    "width": 1440,
+    "height": 2632.0859375,
+    "fontFamily": "tiktok, sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background": "rgba(0, 0, 0, 0)",
+    "display": "block",
+    "position": "static"
+  },
+  "contact": {
+    "x": 0,
+    "y": 11391.421875,
+    "width": 1440,
+    "height": 900,
+    "fontFamily": "tiktok, sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background": "rgba(0, 0, 0, 0)",
+    "display": "flex",
+    "position": "relative"
+  },
+  "articles": [
+    {
+      "rect": {
+        "x": 498.6640625,
+        "y": 1655.3359375,
+        "width": 885.328125,
+        "height": 537.484375,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": "400",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "link": "/reunimos",
+      "label": "Reunimos™ - 2024-2026",
+      "classes": "col-span-12 lg:col-span-8 lg:col-start-5"
+    },
+    {
+      "rect": {
+        "x": 56,
+        "y": 2303.484375,
+        "width": 553.328125,
+        "height": 350.25,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": "400",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "link": "/inspire_mono",
+      "label": "Inspire Mono - 2025",
+      "classes": "col-span-12 lg:col-start-1 lg:col-span-6 xl:col-span-5"
+    },
+    {
+      "rect": {
+        "x": 719.9921875,
+        "y": 2303.484375,
+        "width": 553.3359375,
+        "height": 350.25,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": "400",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "link": "/wasm_design_utils",
+      "label": "Wasm design utils - 2025",
+      "classes": "col-span-12 lg:col-span-6 xl:col-span-5 lg:col-start-7 xl:col-start-7"
+    },
+    {
+      "rect": {
+        "x": 609.328125,
+        "y": 2764.3984375,
+        "width": 332,
+        "height": 253.3984375,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": "400",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "link": "https://www.figma.com/community/plugin/1255914175202017737/vectorsymbols",
+      "label": "VectorSymbols - 2023 (external)",
+      "classes": "col-span-6 lg:col-start-5 lg:col-span-4 xl:col-start-6 xl:col-span-3"
+    },
+    {
+      "rect": {
+        "x": 1051.9921875,
+        "y": 2764.3984375,
+        "width": 332,
+        "height": 253.3984375,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": "400",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "link": "https://www.figma.com/community/plugin/986289377230504703/darkside",
+      "label": "DarkSide - 2021 (external)",
+      "classes": "col-span-6 lg:col-start-9 lg:col-span-4 xl:col-start-10 xl:col-span-3"
+    },
+    {
+      "rect": {
+        "x": 56,
+        "y": 3128.4609375,
+        "width": 332,
+        "height": 492.296875,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": "400",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "link": "/adrive",
+      "label": "aDrive 阿里云盘 - 2020-2022",
+      "classes": "col-span-12 lg:col-start-1 lg:col-span-4 xl:col-start-1 xl:col-span-3"
+    },
+    {
+      "rect": {
+        "x": 498.6640625,
+        "y": 3128.4609375,
+        "width": 332,
+        "height": 492.296875,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": "400",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "link": "/shore_icon",
+      "label": "Shore Icon - 2022",
+      "classes": "col-span-6 lg:col-start-5 lg:col-span-4 xl:col-start-5 xl:col-span-3"
+    },
+    {
+      "rect": {
+        "x": 941.328125,
+        "y": 3128.4609375,
+        "width": 332,
+        "height": 492.296875,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": "400",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "link": "/teambition",
+      "label": "Teambition - 2018-2020",
+      "classes": "col-span-6 lg:col-start-9 lg:col-span-4 xl:col-start-9 xl:col-span-3"
+    },
+    {
+      "rect": {
+        "x": 609.328125,
+        "y": 3731.421875,
+        "width": 332,
+        "height": 364,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": "400",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "link": "https://friends.figma.com/events/details/figma-shanghai-presents-see-hear-touch/",
+      "label": "FoF: See Hear Touch - 2022 (external)",
+      "classes": "col-span-6 lg:col-start-5 lg:col-span-4 xl:col-start-6 xl:col-span-3"
+    },
+    {
+      "rect": {
+        "x": 1051.9921875,
+        "y": 3731.421875,
+        "width": 332,
+        "height": 364,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": "400",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "link": "https://friends.figma.com/events/details/figma-shanghai-presents-design-system/",
+      "label": "FoF: Design System - 2021 (external)",
+      "classes": "col-span-6 lg:col-start-9 lg:col-span-4 xl:col-start-10 xl:col-span-3"
+    }
+  ],
+  "heroLines": [
+    {
+      "text": "haoqi",
+      "rect": {
+        "x": 64,
+        "y": 37.5,
+        "width": 61.0625,
+        "height": 21,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "inline",
+        "position": "static"
+      },
+      "classes": ""
+    },
+    {
+      "text": "haoqi",
+      "rect": {
+        "x": 64,
+        "y": 37.5,
+        "width": 61.0625,
+        "height": 21,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "inline",
+        "position": "static"
+      },
+      "classes": ""
+    },
+    {
+      "text": ".design",
+      "rect": {
+        "x": 125.0625,
+        "y": 37.5,
+        "width": 74.90625,
+        "height": 21,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "inline",
+        "position": "static"
+      },
+      "classes": ""
+    },
+    {
+      "text": ".design",
+      "rect": {
+        "x": 125.0625,
+        "y": 37.5,
+        "width": 74.90625,
+        "height": 21,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "inline",
+        "position": "static"
+      },
+      "classes": ""
+    },
+    {
+      "text": "I bring",
+      "rect": {
+        "x": 64,
+        "y": 534.078125,
+        "width": 1312,
+        "height": 80.640625,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "80.64px",
+        "lineHeight": "80.64px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "classes": ""
+    },
+    {
+      "text": "I bring",
+      "rect": {
+        "x": 64,
+        "y": 522.078125,
+        "width": 324.1484375,
+        "height": 104.5,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "80.64px",
+        "lineHeight": "80.64px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "inline",
+        "position": "static"
+      },
+      "classes": ""
+    },
+    {
+      "text": "craft & taste",
+      "rect": {
+        "x": 64,
+        "y": 614.71875,
+        "width": 1312,
+        "height": 80.640625,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "80.64px",
+        "lineHeight": "80.64px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "classes": ""
+    },
+    {
+      "text": "craft & taste",
+      "rect": {
+        "x": 64,
+        "y": 602.71875,
+        "width": 686.09375,
+        "height": 104.5,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "80.64px",
+        "lineHeight": "80.64px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "inline",
+        "position": "static"
+      },
+      "classes": ""
+    },
+    {
+      "text": "to digital work",
+      "rect": {
+        "x": 64,
+        "y": 695.359375,
+        "width": 1312,
+        "height": 80.640625,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "80.64px",
+        "lineHeight": "80.64px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "classes": ""
+    },
+    {
+      "text": "to digital work",
+      "rect": {
+        "x": 64,
+        "y": 683.359375,
+        "width": 802.234375,
+        "height": 104.5,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "80.64px",
+        "lineHeight": "80.64px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "inline",
+        "position": "static"
+      },
+      "classes": ""
+    },
+    {
+      "text": "Innovate",
+      "rect": {
+        "x": 445.703125,
+        "y": 4494.5390625,
+        "width": 548.5859375,
+        "height": 97.921875,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "97.92px",
+        "lineHeight": "97.92px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "classes": ""
+    },
+    {
+      "text": "with",
+      "rect": {
+        "x": 575.5390625,
+        "y": 4592.4609375,
+        "width": 288.9140625,
+        "height": 97.921875,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "97.92px",
+        "lineHeight": "97.92px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "classes": ""
+    },
+    {
+      "text": "purpose",
+      "rect": {
+        "x": 459.796875,
+        "y": 4690.3828125,
+        "width": 520.3984375,
+        "height": 97.921875,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "97.92px",
+        "lineHeight": "97.92px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "classes": ""
+    },
+    {
+      "text": "Let's",
+      "rect": {
+        "x": 284,
+        "y": 11720.4609375,
+        "width": 432,
+        "height": 80.640625,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "80.64px",
+        "lineHeight": "80.64px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "classes": "col-span-6 md:col-span-5 xl:col-span-4 md:col-start-2 xl:col-start-3 text-left pointer-events-auto"
+    },
+    {
+      "text": "Let's",
+      "rect": {
+        "x": 284,
+        "y": 11708.4609375,
+        "width": 235.21875,
+        "height": 104.5,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "80.64px",
+        "lineHeight": "80.64px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "inline",
+        "position": "static"
+      },
+      "classes": ""
+    },
+    {
+      "text": "Create",
+      "rect": {
+        "x": 724,
+        "y": 11720.4609375,
+        "width": 432,
+        "height": 80.640625,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "80.64px",
+        "lineHeight": "80.64px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "classes": "col-span-6 md:col-span-5 xl:col-span-4 text-right pointer-events-auto"
+    },
+    {
+      "text": "Create",
+      "rect": {
+        "x": 807.9296875,
+        "y": 11708.4609375,
+        "width": 348.0703125,
+        "height": 104.5,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "80.64px",
+        "lineHeight": "80.64px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "inline",
+        "position": "static"
+      },
+      "classes": ""
+    },
+    {
+      "text": "Something",
+      "rect": {
+        "x": 281.328125,
+        "y": 11801.1015625,
+        "width": 1094.671875,
+        "height": 80.640625,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "80.64px",
+        "lineHeight": "80.64px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "classes": "col-span-12 md:col-start-2 xl:col-start-3 text-left pointer-events-auto"
+    },
+    {
+      "text": "Something",
+      "rect": {
+        "x": 281.328125,
+        "y": 11789.1015625,
+        "width": 547.3671875,
+        "height": 104.5,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "80.64px",
+        "lineHeight": "80.64px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "inline",
+        "position": "static"
+      },
+      "classes": ""
+    },
+    {
+      "text": "Extraordinary",
+      "rect": {
+        "x": 64,
+        "y": 11881.7421875,
+        "width": 1094.671875,
+        "height": 80.640625,
+        "fontFamily": "tiktok, sans-serif",
+        "fontSize": "80.64px",
+        "lineHeight": "80.64px",
+        "fontWeight": "700",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "display": "block",
+        "position": "static"
+      },
+      "classes": "col-span-12 md:col-end-12 xl:col-end-11 text-right pointer-events-auto"
+    }
+  ],
+  "cssVars": {
+    "--label-1": "rgba(0,0,0,1)",
+    "--label-2": "rgba(54,54,48,.6)",
+    "--label-3": "rgba(54,54,48,.32)",
+    "--line": "rgba(54,54,48,.1)",
+    "--background-1": "rgb(251,250,244)",
+    "--background-elevated": "#efede7",
+    "--selection-bg": "lab(92.9242% -39.8464 87.367)",
+    "--cubic-66": "cubic-bezier(.66,0,.01,1)"
+  }
+}
